@@ -46,12 +46,14 @@ function readView(): View {
   return localStorage.getItem(VIEW_KEY) === "framed" ? "framed" : "image"
 }
 
-function columnCount(width: number, framed: boolean) {
-  if (width <= 680) return 2
-  if (width <= 980) return framed ? 2 : 3
-  if (width <= 1240) return framed ? 3 : 4
-  if (width <= 1500) return framed ? 3 : 5
-  return framed ? 4 : 6
+function columnCount(width: number, framed: boolean, itemCount: number) {
+  const target = framed ? 520 : 460
+  const gap = framed ? 18 : 14
+  const fit = Math.max(1, Math.floor((width - 40 + gap) / (target + gap)))
+  const cap = framed ? 3 : 4
+  let count = Math.min(fit, cap, Math.max(1, itemCount))
+  if (width >= 520 && itemCount >= 2 && count < 2) count = 2
+  return count
 }
 
 function packColumns(items: Piece[], count: number, framed: boolean) {
@@ -162,7 +164,7 @@ export default function App() {
   }, [assignments, filter, placed])
 
   const columns = useMemo(
-    () => packColumns(visible, columnCount(viewport, view === "framed"), view === "framed"),
+    () => packColumns(visible, columnCount(viewport, view === "framed", visible.length), view === "framed"),
     [visible, view, viewport],
   )
 
