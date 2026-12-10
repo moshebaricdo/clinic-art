@@ -24,13 +24,21 @@ function mediaSrc(src: string) {
   return `${import.meta.env.BASE_URL}${src.replace(/^\//, "")}`
 }
 
-const WRONG_DRAZEN = "drazen-nesic-CMx44R4UZR8-unsplash.jpg"
-const RIGHT_DRAZEN = "drazen-nesic-FdVtk1U8fuI-unsplash.jpg"
+const REPLACEMENTS: [string, string][] = [
+  ["drazen-nesic-CMx44R4UZR8-unsplash.jpg", "drazen-nesic-FdVtk1U8fuI-unsplash.jpg"],
+  ["pexels-james-collington-2147687246-30907310.jpg", "wesley-tingey-9-OCsKoyQlk-unsplash.jpg"],
+  ["smooth-blue-water-ripple-surface-06.jpg", "masantocreative-s0Qd0PlXkZU-unsplash.jpg"],
+  ["tomi-saputra-Ai04joG_ox8-unsplash.jpg", "trent-haaland-wBCGx4lb5zs-unsplash.jpg"],
+  ["gu-dongzhou-bbfTns2lxn8-unsplash.jpg", "ivan-bandura-m7IGjPQGgRo-unsplash (1).jpg"],
+]
 
-function useChosenDrazen(assignments: Assignments): Assignments {
-  if (!assignments[WRONG_DRAZEN] || assignments[RIGHT_DRAZEN]) return assignments
-  const next = { ...assignments, [RIGHT_DRAZEN]: assignments[WRONG_DRAZEN] }
-  delete next[WRONG_DRAZEN]
+function applyReplacements(assignments: Assignments): Assignments {
+  let next = assignments
+  for (const [from, to] of REPLACEMENTS) {
+    if (!next[from] || next[to]) continue
+    next = { ...next, [to]: next[from] }
+    delete next[from]
+  }
   return next
 }
 
@@ -46,14 +54,19 @@ function readAssignments(): Assignments {
       const clean = ROOMS.map((room) => room.id).filter((id) => rooms.includes(id))
       if (clean.length) next[pieceId] = clean
     }
-    return useChosenDrazen(next)
+    return applyReplacements(next)
   } catch {
     return {}
   }
 }
 
 function readView(): View {
-  return localStorage.getItem(VIEW_KEY) === "framed" ? "framed" : "image"
+  if (localStorage.getItem("clinic-art.view-epoch") !== "framed") {
+    localStorage.setItem("clinic-art.view-epoch", "framed")
+    localStorage.setItem(VIEW_KEY, "framed")
+    return "framed"
+  }
+  return localStorage.getItem(VIEW_KEY) === "image" ? "image" : "framed"
 }
 
 function columnCount(width: number, framed: boolean, itemCount: number) {

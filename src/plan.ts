@@ -16,19 +16,19 @@ const PLAN: Record<string, RoomId[]> = {
   "annie-spratt-NJILX5gji9E-unsplash.jpg": ["exam-4"],
   "blue-splashing-cosmetic-moisturizer-micellar-water-toner-emulsion-background.jpg": ["surgery"],
   "ivy-tang-YJ1VxvkWeJU-unsplash.jpg": ["surgery"],
-  "tomi-saputra-Ai04joG_ox8-unsplash.jpg": ["testing"],
+  "trent-haaland-wBCGx4lb5zs-unsplash.jpg": ["testing"],
   "drazen-nesic-FdVtk1U8fuI-unsplash.jpg": ["nuclear"],
   "reesmada-bQkxWCRECcM-unsplash.jpg": ["nuclear"],
   "nick-design-VSg6eiwbGsI-unsplash.jpg": ["laboratory"],
-  "smooth-blue-water-ripple-surface-06.jpg": ["laboratory"],
+  "masantocreative-s0Qd0PlXkZU-unsplash.jpg": ["laboratory"],
   "aider-barrios-xZ3T9HnmoE0-unsplash.jpg": ["bathrooms"],
   "soft-blue-sunlit-leaf-shadow-02.jpg": ["bathrooms"],
   "andrew-petrischev-750SfJxA30A-unsplash.jpg": ["meeting"],
   "andrew-petrischev-FoscDxpEUSg-unsplash.jpg": ["meeting"],
   "ciocan-ciprian-M7G2Y85-dgw-unsplash.jpg": ["meeting"],
   "simon-Jp5Lv17Mq4M-unsplash.jpg": ["meeting"],
-  "pexels-james-collington-2147687246-30907310.jpg": ["reception"],
-  "gu-dongzhou-bbfTns2lxn8-unsplash.jpg": ["employee"],
+  "wesley-tingey-9-OCsKoyQlk-unsplash.jpg": ["reception"],
+  "ivan-bandura-m7IGjPQGgRo-unsplash (1).jpg": ["employee"],
 }
 
 export function defaultAssignments(): Record<string, RoomId[]> {
