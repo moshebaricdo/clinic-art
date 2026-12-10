@@ -17,7 +17,7 @@ const PLAN: Record<string, RoomId[]> = {
   "blue-splashing-cosmetic-moisturizer-micellar-water-toner-emulsion-background.jpg": ["surgery"],
   "ivy-tang-YJ1VxvkWeJU-unsplash.jpg": ["surgery"],
   "tomi-saputra-Ai04joG_ox8-unsplash.jpg": ["testing"],
-  "drazen-nesic-CMx44R4UZR8-unsplash.jpg": ["nuclear"],
+  "drazen-nesic-FdVtk1U8fuI-unsplash.jpg": ["nuclear"],
   "reesmada-bQkxWCRECcM-unsplash.jpg": ["nuclear"],
   "nick-design-VSg6eiwbGsI-unsplash.jpg": ["laboratory"],
   "smooth-blue-water-ripple-surface-06.jpg": ["laboratory"],

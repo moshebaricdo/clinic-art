@@ -24,6 +24,16 @@ function mediaSrc(src: string) {
   return `${import.meta.env.BASE_URL}${src.replace(/^\//, "")}`
 }
 
+const WRONG_DRAZEN = "drazen-nesic-CMx44R4UZR8-unsplash.jpg"
+const RIGHT_DRAZEN = "drazen-nesic-FdVtk1U8fuI-unsplash.jpg"
+
+function useChosenDrazen(assignments: Assignments): Assignments {
+  if (!assignments[WRONG_DRAZEN] || assignments[RIGHT_DRAZEN]) return assignments
+  const next = { ...assignments, [RIGHT_DRAZEN]: assignments[WRONG_DRAZEN] }
+  delete next[WRONG_DRAZEN]
+  return next
+}
+
 function readAssignments(): Assignments {
   try {
     const stored = localStorage.getItem(ASSIGN_KEY)
@@ -36,7 +46,7 @@ function readAssignments(): Assignments {
       const clean = ROOMS.map((room) => room.id).filter((id) => rooms.includes(id))
       if (clean.length) next[pieceId] = clean
     }
-    return next
+    return useChosenDrazen(next)
   } catch {
     return {}
   }
@@ -47,10 +57,10 @@ function readView(): View {
 }
 
 function columnCount(width: number, framed: boolean, itemCount: number) {
-  const target = framed ? 520 : 460
-  const gap = framed ? 18 : 14
+  const target = framed ? 400 : 300
+  const gap = framed ? 16 : 12
   const fit = Math.max(1, Math.floor((width - 40 + gap) / (target + gap)))
-  const cap = framed ? 3 : 4
+  const cap = framed ? 3 : 5
   let count = Math.min(fit, cap, Math.max(1, itemCount))
   if (width >= 520 && itemCount >= 2 && count < 2) count = 2
   return count

@@ -291,26 +291,26 @@ button {
 .grid {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 12px;
   padding: 16px 20px 80px;
 }
 
 .grid.framed {
-  gap: 18px;
+  gap: 16px;
 }
 
 .col {
   flex: 1 1 0;
   min-width: 0;
-  max-width: 760px;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .grid.framed .col {
-  max-width: 860px;
-  gap: 18px;
+  max-width: 680px;
+  gap: 16px;
 }
 
 .tile {
