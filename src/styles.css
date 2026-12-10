@@ -61,13 +61,19 @@ button {
 
 .theme {
   margin: 0;
-  padding: 22px 20px 18px;
+  padding: 20px 20px 16px;
   border-bottom: 1px solid var(--line);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.35;
-  color: #3a3a3a;
+  color: var(--muted);
+}
+
+.theme-name {
+  margin-right: 8px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .bar {

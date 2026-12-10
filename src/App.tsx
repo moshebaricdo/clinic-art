@@ -248,7 +248,10 @@ export default function App() {
 
   return (
     <>
-      <h1 className="theme">Subtle motion, simple moments, and texture as the subject.</h1>
+      <h1 className="theme">
+        <span className="theme-name">Subtle Motion</span>
+        <span>Quiet movement and simple moments, with texture as the subject.</span>
+      </h1>
       <div className="top">
         <div className="bar">
           <Segmented
