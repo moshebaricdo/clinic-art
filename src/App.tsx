@@ -249,6 +249,7 @@ export default function App() {
   return (
     <>
       <div className="top">
+        <h1 className="theme">Subtle motion, simple moments, and texture as the subject.</h1>
         <div className="bar">
           <Segmented
             label="Rooms"
